@@ -1,0 +1,101 @@
+@startuml termchart-class-diagram
+
+' Abstract base class
+abstract class Chart {
+  # _title : str
+  # _series : DataSeries
+  # _theme : Theme
+  + title : str
+  + series : DataSeries
+  + theme : Theme
+  + render()* : str
+  + show() : void
+  + __repr__()
+  + __str__()
+  + __lt__(other)
+}
+
+' Concrete subclasses (inheritance + polymorphism via render())
+class BarChart {
+  - _width : int
+  - _labels : list
+  + labels : list
+  + render() : str
+}
+class LineChart {
+  - _width : int
+  - _height : int
+  + render() : str
+}
+class Histogram {
+  - _bins : int
+  - _width : int
+  + render() : str
+}
+class ScatterChart {
+  - _x : DataSeries
+  - _y : DataSeries
+  + x : DataSeries
+  + y : DataSeries
+  + render() : str
+}
+
+' Data value object (encapsulation)
+class DataSeries {
+  - _name : str
+  - _values : tuple
+  + name : str
+  + values : tuple
+  + minimum() : float
+  + maximum() : float
+  + mean() : float
+  + __len__()
+  + __getitem__(index)
+  + __eq__(other)
+  + __add__(other)
+  + __repr__()
+}
+
+' Style value object
+class Theme {
+  - _name : str
+  - _bar : str
+  - _marker : str
+  - _axis : str
+  - _corner : str
+  + name : str
+  + bar : str
+  + marker : str
+  + default() : Theme
+  + minimal() : Theme
+  + neon() : Theme
+  + __eq__(other)
+}
+
+' Composition container
+class Figure {
+  - _title : str
+  - _charts : list
+  + title : str
+  + charts : tuple
+  + add(chart) : Figure
+  + render() : str
+  + show() : void
+  + __len__()
+  + __iter__()
+}
+
+' Inheritance
+Chart <|-- BarChart
+Chart <|-- LineChart
+Chart <|-- Histogram
+Chart <|-- ScatterChart
+
+' Composition: Chart owns a DataSeries and a Theme
+Chart o-- DataSeries : contains
+Chart --> Theme : styled by
+
+' Composition: Figure owns many Charts
+Figure o-- Chart : contains 0..*
+
+@enduml
