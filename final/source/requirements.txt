@@ -1,0 +1,6 @@
+# termchart has NO runtime dependencies: it uses only the Python standard
+# library, which keeps `pip install termchart` fast and dependency-free.
+#
+# Optional development tools (used for running the test suite with pytest
+# instead of the built-in unittest runner):
+pytest>=7.0

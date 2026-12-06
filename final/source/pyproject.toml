@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "termchart"
+version = "0.1.0"
+description = "Zero-dependency ASCII / terminal charting library: bars, lines, histograms, and scatter plots rendered in the console."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "termchart contributors", email = "contributors@example.com" }]
+keywords = ["visualization", "charts", "terminal", "ascii", "plotting", "oop", "education"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Intended Audience :: Education",
+]
+
+[project.urls]
+Repository = "https://github.com/your-username/termchart"
+Documentation = "https://github.com/your-username/termchart#readme"
+
+[tool.setuptools]
+packages = ["termchart"]
