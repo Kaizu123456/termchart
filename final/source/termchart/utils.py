@@ -1,8 +1,4 @@
-"""Shared rendering helpers for termchart chart classes.
 
-These functions are pure (no module-level state) so they can be unit-tested
-in isolation and reused by every chart subclass.
-"""
 
 from __future__ import annotations
 
