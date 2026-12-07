@@ -1,8 +1,4 @@
-"""``Theme`` - visual style for a rendered chart (glyphs for bars, markers, axes).
 
-Themes are small value objects: they hold protected attributes exposed
-through properties and compare by value.
-"""
 
 from __future__ import annotations
 
