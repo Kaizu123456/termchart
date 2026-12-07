@@ -1,9 +1,4 @@
-"""``DataSeries`` - a validated, read-only numeric data series.
 
-Every chart in termchart consumes a ``DataSeries``.  The class demonstrates
-encapsulation: the values tuple is protected (``_values``) and only exposed
-through read-only properties, with validation performed in ``__init__``.
-"""
 
 from __future__ import annotations
 
