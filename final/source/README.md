@@ -3,8 +3,8 @@
 **Zero-dependency ASCII / terminal visualization library for Python.**
 
 `termchart` turns numeric data into charts that render directly in the
-console — horizontal bar charts, line charts, frequency histograms, and
-two-dimensional scatter plots — with no GUI, no Matplotlib, and no
+console  horizontal bar charts, line charts, frequency histograms, and
+two-dimensional scatter plots  with no GUI, no Matplotlib, and no
 third-party runtime dependency. It was designed as an object-oriented
 programming (OOP) showcase project: every rubric requirement (classes,
 encapsulation, inheritance, polymorphism, dunder methods, composition)
