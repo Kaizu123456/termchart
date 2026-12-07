@@ -1,17 +1,12 @@
-"""Chart hierarchy for termchart.
+"""
 
 Structure
 ---------
-``Chart`` (abstract base)
-├── ``BarChart``      – horizontal bars for measured values
-├── ``LineChart``     – values plotted against their index
-├── ``Histogram``    – frequency bins computed from raw data
-└── ``ScatterChart``  – x/y point cloud
-
-``Figure`` is a composition container that holds many ``Chart`` objects.
-
-Polymorphism: every subclass overrides ``render()``, so a list of mixed
-charts can be rendered through the same interface.
+Chart (abstract base)
+BarChart      – horizontal bars for measured values
+LineChart     – values plotted against their index
+Histogram     – frequency bins computed from raw data
+ScatterChart  – x/y point cloud
 """
 
 from __future__ import annotations
