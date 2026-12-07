@@ -100,13 +100,15 @@ chart.show()
 Output (excerpt):
 
 ```text
-Weekly Temperature (°C)
-────────────────────────────────────
+Weekly Temperature (C)
+──────────────────────────
        Mon | ██████████████████████████ 22
        Tue | ██████████████████████████████ 25
        Wed | █████████████████████████ 21
        Thu | ████████████████████████████████████ 30
-...
+       Fri | ██████████████████████████████████ 28
+       Sat | ███████████████████████████████ 26
+       Sun | █████████████████████████████ 24
 ```
 
 ## Usage Examples
@@ -119,6 +121,24 @@ from termchart import DataSeries, LineChart, Theme
 temps = DataSeries("weekly temps", [22, 25, 21, 30, 28, 26, 24])
 LineChart("Temperature Trend", temps, theme=Theme.neon(), height=8).show()
 ```
+
+```
+Temperature Trend
+═════════════════════
+╔                    ◆                   
+╔                                        
+╔                          ◆             
+╔                                ◆       
+╔      ◆                                 
+╔                                       ◆
+╔◆                                       
+╔             ◆                          
+╔════════════════════════════════════════
+y: 21 .. 30 | x: 1 .. 7
+========================================================
+
+```
+
 
 ### Histogram (automatic binning)
 
