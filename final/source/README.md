@@ -282,10 +282,10 @@ Expected result: `Ran 31 tests ... OK`.
 
 | Role | Name | Responsibilities |
 |---|---|---|
-| Project lead / architecture | _(fill in)_ | Class design, UML, packaging |
-| Core OOP developer | _(fill in)_ | `data.py`, `charts.py`, inheritance hierarchy |
-| Features & tests developer | _(fill in)_ | Renderers, `tests/`, `demos/demo.py` |
-| Documentation & release manager | _(fill in)_ | `README.md`, `pyproject.toml`, PyPI publish, slides |
+| Project lead / architecture |       | Class design, UML, packaging |
+| Core OOP developer |       | `data.py`, `charts.py`, inheritance hierarchy |
+| Features & tests developer |       | Renderers, `tests/`, `demos/demo.py` |
+| Documentation & release manager |       | `README.md`, `pyproject.toml`, PyPI publish, slides |
 
 ## License
 
