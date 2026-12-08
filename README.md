@@ -1,7 +1,7 @@
-list inyong name 
+list inyong name
 #saballa
 #jacob
-#
+#gulang
 #
 #
 #
