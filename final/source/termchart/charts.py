@@ -1,4 +1,4 @@
-"""Chart hierarchy for termchart.
+"""Chart hierarchy for termchart..
 
 Structure
 ---------
