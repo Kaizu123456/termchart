@@ -1,8 +1,15 @@
 """Runnable demonstration for termchart.
 
-Usage (from the project root, with the package importable):
+Usage (works from any working directory, including VS Code Code Runner):
     python demos/demo.py
 """
+
+import sys
+from pathlib import Path
+
+# Ensure the project root (the folder that holds the ``termchart`` package)
+# is importable even when this file is launched directly without PYTHONPATH.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from termchart import (
     BarChart,
