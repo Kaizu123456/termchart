@@ -125,5 +125,115 @@ class TestChartHierarchy(unittest.TestCase):
             BarChart("   ", self.series)
 
 
-if __name__ == "__main__":
+class TestChartImprovements(unittest.TestCase):
+    """Coverage for the robustness and convenience improvements in charts.py."""
+
+    def setUp(self):
+        self.series = DataSeries("temps", [22, 25, 21, 30, 28])
+
+    # -- base-class accessors and validation ----------------------------
+    def test_points_property_matches_len(self):
+        chart = BarChart("b", self.series)
+        self.assertEqual(chart.points, len(self.series))
+        self.assertEqual(chart.points, 5)
+
+    def test_theme_must_be_theme_instance(self):
+        with self.assertRaises(TypeError):
+            BarChart("b", self.series, theme="not-a-theme")
+
+    def test_boolean_dimensions_rejected(self):
+        with self.assertRaises(TypeError):
+            BarChart("b", self.series, width=True)
+
+    # -- dimension / range validation -----------------------------------
+    def test_bar_width_too_small(self):
+        with self.assertRaises(ValueError):
+            BarChart("b", self.series, width=3)
+
+    def test_line_height_too_small(self):
+        with self.assertRaises(ValueError):
+            LineChart("l", self.series, height=1)
+
+    def test_histogram_bins_zero_rejected(self):
+        with self.assertRaises(ValueError):
+            Histogram("h", self.series, bins=0)
+
+    def test_histogram_width_too_small(self):
+        with self.assertRaises(ValueError):
+            Histogram("h", self.series, width=4)
+
+    def test_scatter_dimensions_validated(self):
+        x = DataSeries("x", [1, 2, 3])
+        y = DataSeries("y", [3, 1, 2])
+        with self.assertRaises(ValueError):
+            ScatterChart("s", x, y, width=2)
+        with self.assertRaises(ValueError):
+            ScatterChart("s", x, y, height=1)
+
+    # -- bar chart labels ------------------------------------------------
+    def test_long_label_rendered_in_full(self):
+        names = ["Mon", "Tuesday-longest-label", "Wed"]
+        chart = BarChart(
+            "days", DataSeries("v", [3, 9, 5]), labels=names, width=20
+        )
+        self.assertIn("Tuesday-longest-label", chart.render())
+
+    # -- histogram percentages and single-bin edge case ------------------
+    def test_histogram_shows_percentage_and_total(self):
+        output = Histogram(
+            "Age", DataSeries("ages", [1, 2, 2, 3, 3, 3, 4]), bins=3
+        ).render()
+        self.assertIn("%", output)
+        self.assertIn("total:", output)
+
+    def test_histogram_single_bin_safe(self):
+        output = Histogram("All", DataSeries("c", [4, 4, 4]), bins=1).render()
+        self.assertIn("All", output)
+        self.assertIn("total:", output)
+
+    # -- line / scatter overlap handling --------------------------------
+    def test_line_repeated_points_render(self):
+        output = LineChart(
+            "Flat", DataSeries("flat", [5, 5, 5, 5, 5]), width=8, height=4
+        ).render()
+        self.assertIsInstance(output, str)
+        self.assertIn("Flat", output)
+
+    def test_scatter_collocated_points_render(self):
+        output = ScatterChart(
+            "Cluster",
+            DataSeries("x", [1, 1, 1, 2]),
+            DataSeries("y", [2, 2, 2, 5]),
+            width=10,
+            height=4,
+        ).render()
+        self.assertIn("points: 4", output)
+
+    # -- Figure extras ---------------------------------------------------
+    def test_figure_indexing(self):
+        figure = Figure("F")
+        first = BarChart("first", self.series)
+        second = LineChart("second", self.series)
+        figure.add(first).add(second)
+        self.assertIs(figure[0], first)
+        self.assertIs(figure[1], second)
+
+    def test_figure_remove_and_clear(self):
+        figure = Figure("F")
+        first = BarChart("first", self.series)
+        second = LineChart("second", self.series)
+        figure.add(first).add(second)
+        figure.remove(second)
+        self.assertEqual(len(figure), 1)
+        figure.clear()
+        self.assertEqual(len(figure), 0)
+
+    def test_figure_custom_separator(self):
+        figure = Figure("F")
+        figure.add(BarChart("first", self.series))
+        figure.add(LineChart("second", self.series))
+        self.assertIn("----------", figure.render(separator="-" * 10))
+
+
+if _name_ == "_main_":
     unittest.main()
