@@ -9,7 +9,7 @@ description = "Zero-dependency ASCII / terminal charting library: bars, lines, h
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "termchart contributors", email = "contributors@example.com" }]
+authors = [{ name = "Saballa, Gerald", email = "saballagerald8@gmail.com" }]
 keywords = ["visualization", "charts", "terminal", "ascii", "plotting", "oop", "education"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -21,8 +21,8 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/your-username/termchart"
-Documentation = "https://github.com/your-username/termchart#readme"
+Repository = "https://github.com/Kaizu123456/termchart"
+Documentation = "https://github.com/Kaizu123456/termchart#readme"
 
 [tool.setuptools]
 packages = ["termchart"]
