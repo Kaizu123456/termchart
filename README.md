@@ -91,7 +91,8 @@ chart.show()
 
 Output (excerpt):
 
-```text
+```Horizontal bar chart
+========================================================
 Weekly Temperature (C)
 ──────────────────────────
        Mon | ██████████████████████████ 22
@@ -101,6 +102,8 @@ Weekly Temperature (C)
        Fri | ██████████████████████████████████ 28
        Sat | ███████████████████████████████ 26
        Sun | █████████████████████████████ 24
+scale: 0 -> 30 (36 columns)
+========================================================
 ```
 
 ## Usage Examples
@@ -114,7 +117,8 @@ temps = DataSeries("weekly temps", [22, 25, 21, 30, 28, 26, 24])
 LineChart("Temperature Trend", temps, theme=Theme.neon(), height=8).show()
 ```
 
-```
+```ASCII line chart
+========================================================
 Temperature Trend
 ═════════════════════
 ╔                    ◆                   
@@ -128,7 +132,6 @@ Temperature Trend
 ╔════════════════════════════════════════
 y: 21 .. 30 | x: 1 .. 7
 ========================================================
-
 ```
 
 
@@ -142,6 +145,19 @@ ages = DataSeries("survey ages",
 Histogram("Age Distribution", ages, bins=6, width=30).show()
 ```
 
+```Frequency histogram
+========================================================
+Age Distribution
+────────────────────
+[  18.00,  24.67) | ██████████████████████████████  6 ( 33%)
+[  24.67,  31.33) | ████████████████████  4 ( 22%)
+[  31.33,  38.00) | ███████████████  3 ( 17%)
+[  38.00,  44.67) | ██████████  2 ( 11%)
+[  44.67,  51.33) | █████  1 (  6%)
+[  51.33,  58.00) | ██████████  2 ( 11%)
+total: 18 values in 6 bins
+========================================================
+```
 ### Scatter plot (two composed series)
 
 ```python
@@ -151,6 +167,24 @@ hours  = DataSeries("study hours", [1, 2, 3, 4, 5, 6, 7, 8])
 scores = DataSeries("test score",  [55, 60, 58, 70, 74, 78, 82, 90])
 ScatterChart("Study Hours vs Test Score", hours, scores,
              theme=Theme.minimal()).show()
+```
+
+```Two-dimensional ASCII scatter plot: x-series versus y-series.
+========================================================
+Study Hours vs Test Score
+-----------------------------
++                                   *
++                                    
++                              *     
++                         *          
++                    *               
++               *                    
++                                    
++     *    *                         
++*                                   
++------------------------------------
+x: 1..8  y: 55..90  points: 8
+========================================================
 ```
 
 ### Composed figure dashboard
