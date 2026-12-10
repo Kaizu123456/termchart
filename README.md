@@ -335,7 +335,7 @@ Expected result: `Ran 31 tests ... OK`.
 
 | Role | Name | Responsibilities |
 |---|---|---|
-| Project lead / architecture |       | Class design, UML, packaging |
+| Project lead / architecture |saballa/jaboc| Class design, UML, packaging |
 | Core OOP developer |       | `data.py`, `charts.py`, inheritance hierarchy |
 | Features & tests developer |       | Renderers, `tests/`, `demos/demo.py` |
 | Documentation & release manager |       | `README.md`, `pyproject.toml`, PyPI publish, slides |
