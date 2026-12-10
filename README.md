@@ -307,9 +307,8 @@ termchart/
 │   └── uml.puml              # PlantUML class diagram
 ├── pyproject.toml            # packaging / PyPI metadata
 ├── requirements.txt          # no runtime deps; optional pytest
-├── LICENSE                   # MIT
-├── README.md
-└── PRESENTATION.md           # 5–7 minute demo script (Phase 5)
+├── LICENSE                   # MIT 
+└── README.md
 ```
 
 ## Testing
