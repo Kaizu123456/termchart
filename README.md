@@ -1,10 +1,10 @@
 list inyong name 
 #saballa
 #jacob
-#gulang
+#Gulang
 #omungan
 #Boyles
-#
+
 
 # termchart
 
