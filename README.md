@@ -1,11 +1,3 @@
-list inyong name 
-#saballa
-#jacob
-#Gulang
-#omungan
-#Boyles
-
-
 # termchart
 
 **Zero-dependency ASCII / terminal visualization library for Python.**
