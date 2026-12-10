@@ -1,4 +1,4 @@
-from __future__ import annotations
+from _future_ import annotations
 
 from abc import ABC, abstractmethod
 from typing import Sequence
@@ -470,7 +470,7 @@ class ScatterChart(Chart):
 # ======================================================================
 # Demo
 # ======================================================================
-if __name__ == "__main__":
+if _name_ == "_main_":
     print("=== THEMES ===")
     print(Theme.default())
     print(Theme.minimal())
