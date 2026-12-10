@@ -1,4 +1,7 @@
-v
+"""Unit tests for ``termchart.data`` (DataSeries).
+
+Run from the project root:
+    python -m unittest discover -s tests -v
 """
 
 import unittest
@@ -35,3 +38,24 @@ class TestDataSeries(unittest.TestCase):
 
     def test_statistics(self):
         self.assertEqual(self.series.minimum(), 10.0)
+        self.assertEqual(self.series.maximum(), 30.0)
+        self.assertEqual(self.series.mean(), 20.0)
+
+    def test_values_are_tuple_read_only(self):
+        self.assertIsInstance(self.series.values, tuple)
+
+    def test_rejects_empty_values(self):
+        with self.assertRaises(ValueError):
+            DataSeries("empty", [])
+
+    def test_rejects_non_numeric_values(self):
+        with self.assertRaises(TypeError):
+            DataSeries("bad", [1, "twenty", 3])
+
+    def test_rejects_blank_name(self):
+        with self.assertRaises(ValueError):
+            DataSeries("   ", [1, 2])
+
+
+if __name__ == "__main__":
+    unittest.main()
