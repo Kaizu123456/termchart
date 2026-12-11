@@ -1,9 +1,3 @@
-"""Runnable demonstration for termchart.
-
-Usage (works from any working directory, including VS Code Code Runner):
-    python demos/demo.py
-"""
-
 import sys
 from pathlib import Path
 
@@ -59,8 +53,33 @@ def main() -> None:
     # 5. Figure composes all charts into one printable dashboard
     dashboard = Figure("Student Performance Dashboard")
     dashboard.add(bars).add(line).add(hist).add(scatter)
+
+    # Show the charts one by one. Each chart's .show() prints only that
+    # chart; a label heading identifies it (bar graph, line chart, ...).
+    # The Enter pause only happens in a real terminal; non-interactive
+    # runners (e.g. VS Code Code Runner) skip it automatically.
+    steps = [
+        ("1) Bar graph - weekly temperature readings", bars),
+        ("2) Line chart - temperature trend", line),
+        ("3) Histogram - survey age distribution", hist),
+        ("4) Scatter plot - study hours vs test score", scatter),
+    ]
+
+    for label, chart in steps:
+        print("=" * 56)
+        print(label)
+        print("=" * 56)
+        chart.show()
+        if sys.stdin.isatty():
+            input("\nPress Enter for the next chart ...")
+
+    # Final panel: the same charts composed into one dashboard.
+    print("=" * 56)
+    print("5) Composed dashboard - all panels together")
+    print("=" * 56)
     dashboard.show()
 
 
 if __name__ == "__main__":
     main()
+
