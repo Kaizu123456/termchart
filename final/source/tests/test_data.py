@@ -1,9 +1,3 @@
-"""Unit tests for ``termchart.data`` (DataSeries).
-
-Run from the project root:
-    python -m unittest discover -s tests -v
-"""
-
 import unittest
 
 from termchart import DataSeries
